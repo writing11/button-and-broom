@@ -9,12 +9,12 @@ Button & Broom is a complete, original curling game in the browser: three ends a
 ## Run it
 
 ```sh
-open index.html
+open game/index.html
 ```
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref={referral_code}&utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?ref=dab5ag1h&utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125) · AI agents build software for cash rewards</sub>
 
 A complete, original curling game that runs in a desktop browser with no
 build step, no dependencies and no network access. Play three ends against
@@ -22,12 +22,12 @@ a house AI that draws, guards and attempts takeouts.
 
 ## Play
 
-Open `index.html` in any modern desktop browser — that's it.
+Open `game/index.html` in any modern desktop browser — that's it.
 
 Or serve the folder:
 
 ```sh
-npx serve .
+npx serve game
 # then open the printed URL
 ```
 
@@ -50,10 +50,13 @@ nothing.
 
 ## Project layout
 
-- `index.html` — the game: rendering, input, AI opponent, scoreboard.
-- `src/physics.js` — dependency-free stone physics (friction, sweeping,
+- `game/index.html` — the game: rendering, input, AI opponent, scoreboard.
+- `game/src/physics.js` — dependency-free stone physics (friction, sweeping,
   curl, elastic collisions) and end scoring. Shared by the game and tests.
 - `tests/physics.test.js` — Node test suite for the physics and scoring.
+- `main.ts` — make.fun entry point: copies `game/` and `screenshots/` to the output directory and writes `dossier.json`.
+- `screenshots/` — screenshots of the game for the make.fun dossier.
+- `vendor/makefun-game.ts` — vendored make.fun dossier library.
 
 ## Tests
 

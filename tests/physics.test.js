@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const P = require("../src/physics.js");
+const P = require("../game/src/physics.js");
 
 function stone(overrides) {
   return Object.assign(
